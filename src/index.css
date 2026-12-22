@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Authentic STDU Official Royal Blue mapped onto Tsinghua's exact color structure */
+    --thu-brand: #14469D;
+    --thu-brand-deep: #0C2D6B;
+    --thu-gold: #E2CA5B;
+    --thu-crimson: #B81D24;
+    --thu-surface: #F2F3F9;
+    --thu-silver: #C6CFD7;
+    --thu-border: #E7E7E7;
+    --thu-ink: #222222;
+    --thu-muted: #666666;
+    --thu-subtle: #929292;
+
+    /* Exact Tsinghua typography: clean regular sans-serif, zero monospace dates, zero pixelated bold SimSun */
+    --font-sans: "Source Sans Pro", "PingFang SC", "Microsoft YaHei", "微软雅黑", "Hiragino Sans GB", Arial, sans-serif;
+    --font-num: Georgia, "Times New Roman", serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--thu-ink);
+    background-color: #FFFFFF;
+  }
+
+  html[data-font-scale="large"] {
+    font-size: 18px;
+  }
+
+  html[data-font-scale="xlarge"] {
+    font-size: 20px;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+  }
+}
+
+.font-academic {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+.font-num {
+  font-family: var(--font-num);
+}
+
+.font-code {
+  font-family: var(--font-sans);
+}
+
+/* Tsinghua signature 68px x 4px section underline bar */
+.thu-title-bar {
+  display: block;
+  width: 68px;
+  height: 4px;
+  background-color: #243E8E;
+}
+
+/* Smooth GPU-accelerated dropdown */
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mega-menu-enter {
+  animation: dropdownReveal 160ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes subtleFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: subtleFade 240ms ease-out both;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C6CFD7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #14469D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
