@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { MAIN_NAVIGATION } from '../data/navigation';
@@ -18,7 +18,7 @@ export const ResearchPage: React.FC = () => {
   return (
     <SubPageLayout section={section} activeSubId={tab}>
       {/* =================================================================
-          1. 科研平台（清华 kxyj.htm 宽幅摄影图文展陈）
+          1. 科研平台（宽幅实景图文展示）
       ================================================================= */}
       {tab === 'platforms' && (
         <div className="space-y-10">

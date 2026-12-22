@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -10,7 +10,7 @@ import {
 } from '../data/researchAndCampusData';
 
 /**
- * 精简大气的清华计算机系（cs.tsinghua.edu.cn）风格官网首页：
+ * 石家庄铁道大学信息科学与技术学院官方网站首页：
  * - 移除冗长的专业表格数据区块（归位至“人才培养”独立栏目，首页更精干高效）
  * - 全站支持右上角 English / 中文 实时切换
  * - 真实校训“慎思明辨 · 知行合一” + 真实学院竞赛/讲座实拍图
@@ -281,7 +281,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =================================================================
-          2. NEWS & NOTICES: 清华经典无边框三栏报刊格局（通知 / 叠层头条 / 专题公示）
+          2. NEWS & NOTICES: 无边框三栏资讯布局（通知公告 / 头条新闻 / 专题与公示）
       ================================================================= */}
       <section className="max-w-[1360px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -313,7 +313,7 @@ export const HomePage: React.FC = () => {
             </ul>
           </div>
 
-          {/* Center Col-2: 头条新闻（清华经典纯白叠层标题卡） */}
+          {/* Center Col-2: 头条新闻（纯白叠层标题卡） */}
           <div className="lg:col-span-6">
             <div className="flex items-end justify-between mb-6">
               <div>
@@ -463,7 +463,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =================================================================
-          4. RESEARCH: 清华经典纯白左表 + 右侧全幅实验室科研展示
+          4. RESEARCH: 左侧平台列表 + 右侧科研实景展示
       ================================================================= */}
       <section className="bg-white py-18 sm:py-22 overflow-hidden">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8">

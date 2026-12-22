@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExternalLink, Search } from 'lucide-react';
 import { MAIN_NAVIGATION } from '../data/navigation';
@@ -332,7 +332,7 @@ export const FacultyPage: React.FC = () => {
       )}
 
       {/* =================================================================
-          4. 人才招聘（纯报刊级清华招聘页，无渐变大盒子与装饰英文小字）
+          4. 人才招聘
       ================================================================= */}
       {tab === 'recruitment' && (
         <div className="space-y-12">

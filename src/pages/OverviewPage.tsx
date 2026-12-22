@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MAIN_NAVIGATION } from '../data/navigation';
 import {
@@ -20,7 +20,7 @@ export const OverviewPage: React.FC = () => {
   return (
     <SubPageLayout section={section} activeSubId={tab}>
       {/* =================================================================
-          1. 学院简介（清华学校概况同款纯文字排版 + 简洁数据带 + 历史沿革）
+          1. 学院简介（正文介绍 + 办学数据 + 历史沿革）
       ================================================================= */}
       {tab === 'intro' && (
         <div className="space-y-14 sm:space-y-16">
@@ -125,7 +125,7 @@ export const OverviewPage: React.FC = () => {
       )}
 
       {/* =================================================================
-          2. 现任领导（清华 xrld.htm 报刊级人物名录排版，无多余提示框与彩色胶囊）
+          2. 现任领导（领导班子名录与职责分工）
       ================================================================= */}
       {tab === 'leaders' && (
         <div className="divide-y divide-[#E5E8F0] border-t border-b border-[#E5E8F0]">
@@ -202,7 +202,7 @@ export const OverviewPage: React.FC = () => {
       )}
 
       {/* =================================================================
-          3. 机构设置（清华院系设置同款清晰双栏细线排布）
+          3. 机构设置（五系一中心双栏展示）
       ================================================================= */}
       {tab === 'departments' && (
         <div className="space-y-10">

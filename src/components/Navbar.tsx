@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
@@ -18,10 +18,10 @@ import { BrandEmblem } from './BrandEmblem';
 import { buildFullSearchIndex, searchIndexItems } from '../utils/searchIndex';
 
 /**
- * 1:1 复刻清华大学官网（tsinghua.edu.cn）通透渐变一体化悬浮页眉：
+ * 学院官网通透渐变一体化悬浮页眉：
  * - 顶部 3px 铁大蓝品牌细线 + 首屏与下滑全程统一的烟灰深蓝至完全透明自然渐变融合（无顶部白边、无生硬底线）
  * - 左侧反白校院双徽标与书法校名；右侧上排为实用工具与站内检索，下排为单行 9 项主导航
- * - 悬停主栏目弹出清华同款居中极简白色竖排子栏目列表
+ * - 悬停主栏目展开居中白色竖排子栏目列表
  */
 export const Navbar: React.FC = () => {
   const location = useLocation();
@@ -177,7 +177,7 @@ export const Navbar: React.FC = () => {
           onMouseLeave={scheduleCloseDropdown}
           className="fixed top-0 left-0 right-0 z-50 w-full"
         >
-          {/* Top 3px STDU Royal Blue Hairline (呼应清华顶部品牌细线) */}
+          {/* Top 3px STDU Royal Blue Hairline */}
           <div
             aria-hidden="true"
             className="w-full h-[3px]"

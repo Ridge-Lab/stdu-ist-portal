@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronRight, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -42,7 +42,7 @@ function highlightMatches(text: string, rawQuery: string): React.ReactNode {
 }
 
 /**
- * 1:1 复刻清华大学全站检索页（search.tsinghua.edu.cn）版式：
+ * 学院官网独立全站检索结果页：
  * - 顶部铁大蓝渐变品牌通栏（左双徽校名 + 右“学院首页”返回入口）
  * - 跨界浮于蓝白交界处的宽幅白底斜切搜索卡（大号无框输入框 + 底部蓝色细线 + 右侧放大镜，无常用检索标签）
  * - 左侧简洁通栏检索结果流（蓝字标题 + 红字关键词高亮 + 灰字摘要 + 淡灰蓝来源与日期）

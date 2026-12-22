@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { MainNavItem } from '../types';
 
@@ -23,7 +23,7 @@ const SECTION_BANNERS: Record<string, string> = {
 };
 
 /**
- * 1:1 复刻清华大学官网（www.tsinghua.edu.cn）内页通用框架：
+ * 学院官网内页通用布局框架：
  * - 顶部全幅实景校园摄影通栏（无缝延展至 y=0 融入透明页眉）+ 柔和深蓝/党建红渐变遮罩 + 左下角面包屑与大号标题
  * - 通栏下方极简白色单行二级导航条（底部蓝色/党建红细线激活指示，手机端可顺滑横滑）
  * - 居中大留白报刊级正文画布（max-w-[1240px]），彻底摒弃臃肿侧栏盒与堆砌阴影卡片

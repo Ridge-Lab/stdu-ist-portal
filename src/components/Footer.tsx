@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { COLLEGE_INFO } from '../data/collegeData';
 import { useApp } from '../context/AppContext';
@@ -18,7 +18,7 @@ const QUICK_LINKS = [
 ];
 
 /**
- * 1:1 对标清华大学官网页脚：
+ * 学院官方网站页脚组件：
  * - 上层：极简三列细底线“常用链接”矩阵（无边框卡片、无冗余箭头）
  * - 下层：深靛蓝校园建筑线稿渐变页脚 + 校院双徽标 + 官方联系方式与备案信息
  */

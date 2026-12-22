@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -15,7 +15,7 @@ import {
 import { FACULTY_DIRECTORY } from '../data/collegeData';
 
 /**
- * 对标清华计算机系（cs.tsinghua.edu.cn）经典学者个人主页布局：
+ * 学院教师个人主页布局：
  * - 左侧固定学者名片（标准3:4肖像照、职称职务、系部、导师资格、办公地点与邮箱、外部学术主页）
  * - 右侧清晰学术档案（个人简介、教育与工作经历、研究方向、主讲课程、科研项目与代表性成果、学术兼职、研究生招生说明）
  */
