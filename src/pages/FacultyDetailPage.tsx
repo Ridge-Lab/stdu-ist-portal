@@ -36,7 +36,7 @@ export const FacultyDetailPage: React.FC = () => {
 
   return (
     <div className="min-h-[75vh] bg-white dark:bg-slate-950">
-      {/* Full-Bleed Photo Header matching Tsinghua Faculty Profile */}
+      {/* Full-Bleed Photo Header */}
       <section className="relative w-full h-[250px] sm:h-[310px] xl:h-[340px] overflow-hidden bg-[#13224B] text-white">
         <img
           src="./images/stdu-longshan-sunset.jpg"
@@ -72,8 +72,12 @@ export const FacultyDetailPage: React.FC = () => {
             <h1 className="text-[28px] sm:text-[38px] font-normal tracking-wide leading-tight">{faculty.name}</h1>
             <span className="block w-10 h-[3px] bg-[#DF9A36] mt-3 mb-2.5" />
             <p className="text-[14px] sm:text-[15px] text-white/85">
-              {faculty.department} ｜ {faculty.title}
-              {faculty.position ? ` · ${faculty.position}` : ''}
+              {faculty.department} ｜{' '}
+              {faculty.position && faculty.position !== faculty.title
+                ? faculty.position.includes(faculty.title)
+                  ? faculty.position
+                  : `${faculty.title} · ${faculty.position}`
+                : faculty.title}
             </p>
           </div>
 
@@ -184,7 +188,13 @@ export const FacultyDetailPage: React.FC = () => {
                   rel="noreferrer"
                   className="w-full py-2.5 px-4 bg-[#243E8E] hover:bg-[#192E6E] text-white text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <span>访问学者网个人主页</span>
+                  <span>
+                    {faculty.homepageUrl.includes('scholat')
+                      ? '访问学者网个人主页'
+                      : faculty.homepageUrl.includes('yjs.stdu')
+                        ? '查看研究生院导师主页'
+                        : '查看学院官网档案页'}
+                  </span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -204,7 +214,7 @@ export const FacultyDetailPage: React.FC = () => {
                 {faculty.department} · 其他教师
               </div>
               <div className="divide-y divide-[#F0F0F0] dark:divide-slate-800 mt-1">
-                {sameDeptFaculty.map((peer) => (
+                {sameDeptFaculty.slice(0, 8).map((peer) => (
                   <Link
                     key={peer.id}
                     to={`/faculty/profile/${peer.id}`}

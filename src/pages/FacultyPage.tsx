@@ -12,11 +12,20 @@ const DEPT_OPTIONS = [
   '软件工程系',
   '网络工程与技术系',
   '数字媒体技术系',
+  '电磁环境效应研究中心',
   '信息科学与技术实验中心',
+  '学院办公室',
+  '学生工作办公室、团委',
 ] as const;
 
-const TITLE_OPTIONS = ['全部职称', '教授', '副教授', '讲师/青年教师'] as const;
+const TITLE_OPTIONS = ['全部职称', '教授', '副教授', '讲师/青年教师', '实验与教辅', '行政与学工'] as const;
 const DEGREE_PROGRAMS = ['全部学位点', '计算机科学与技术', '网络空间安全', '电子信息'] as const;
+
+const formatTitlePos = (title: string, position?: string) => {
+  if (!position || position === title) return title;
+  if (position.includes(title)) return position;
+  return `${title} · ${position}`;
+};
 
 export const FacultyPage: React.FC = () => {
   const { tab = 'stats' } = useParams();
@@ -33,7 +42,7 @@ export const FacultyPage: React.FC = () => {
       if (deptFilter !== '全部系部' && f.department !== deptFilter) return false;
       if (titleFilter !== '全部职称' && f.title !== titleFilter) return false;
       if (!q) return true;
-      return `${f.name} ${f.department} ${f.title} ${f.researchAreas.join(' ')} ${f.honors.join(' ')}`
+      return `${f.name} ${f.department} ${f.title} ${f.position || ''} ${f.researchAreas.join(' ')} ${f.honors.join(' ')} ${f.office}`
         .toLowerCase()
         .includes(q);
     });
@@ -152,7 +161,30 @@ export const FacultyPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-[13.5px] text-[#666666] mr-1">系部快捷筛选：</span>
+              {DEPT_OPTIONS.map((d) => {
+                const cnt = d === '全部系部'
+                  ? FACULTY_DIRECTORY.length
+                  : FACULTY_DIRECTORY.filter((x) => x.department === d).length;
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setDeptFilter(d)}
+                    className={`px-3 py-1 text-[13px] transition-colors ${
+                      deptFilter === d
+                        ? 'bg-[#1E3C87] text-white font-medium'
+                        : 'bg-white border border-[#DCE0EC] text-[#444444] hover:border-[#1E3C87] hover:text-[#1E3C87]'
+                    }`}
+                  >
+                    {d}（{cnt}）
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <span className="text-[14px] text-[#666666]">职称筛选：</span>
               {TITLE_OPTIONS.map((t) => (
                 <button
@@ -169,7 +201,7 @@ export const FacultyPage: React.FC = () => {
                 </button>
               ))}
               <span className="ml-auto text-[14px] text-[#666666]">
-                共 <strong className="text-[#1E3C87] font-medium">{filteredFaculty.length}</strong> 位教师
+                共 <strong className="text-[#1E3C87] font-medium">{filteredFaculty.length}</strong> 位教职工
               </span>
             </div>
           </div>
@@ -187,6 +219,7 @@ export const FacultyPage: React.FC = () => {
                     <img
                       src={f.photo}
                       alt={f.name}
+                      loading="lazy"
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   ) : (
@@ -202,9 +235,8 @@ export const FacultyPage: React.FC = () => {
                       <h3 className="text-[20px] font-normal text-[#111111] group-hover:text-[#1E3C87] transition-colors">
                         {f.name}
                       </h3>
-                      <span className="text-[14px] text-[#1E3C87]">
-                        {f.title}
-                        {f.position ? ` · ${f.position}` : ''}
+                      <span className="text-[13.5px] text-[#1E3C87]">
+                        {formatTitlePos(f.title, f.position)}
                       </span>
                     </div>
 
